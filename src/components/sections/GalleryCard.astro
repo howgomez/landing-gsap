@@ -1,0 +1,17 @@
+---
+// GalleryCard.astro
+interface Props {
+  label: string;
+  sublabel: string;
+  gradient: string;
+}
+const { label, sublabel, gradient } = Astro.props;
+---
+<div class="gallery-card shrink-0 w-[280px] aspect-[3/4] bg-[var(--color-violet-dim)] relative overflow-hidden group">
+  <div class="absolute inset-0" style={`background:${gradient}`}></div>
+  <div class="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[rgba(10,10,15,0.8)] via-[40%]"></div>
+  <div class="gallery-card-label absolute bottom-6 left-6 font-display text-[1.1rem] tracking-[0.1em] text-[var(--color-paper)] z-1">
+    {label}
+    <small class="block font-body text-[0.7rem] text-[var(--color-rose)] font-light tracking-[0.05em] normal-case mt-1">{sublabel}</small>
+  </div>
+</div>

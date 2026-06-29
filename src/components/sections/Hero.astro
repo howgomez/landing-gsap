@@ -1,0 +1,123 @@
+---
+// Hero.astro
+---
+<section id="hero" class="relative h-screen flex flex-col items-center justify-center overflow-hidden">
+  <div class="hero-bg-grid"></div>
+  <div class="hero-orb orb-1"></div>
+  <div class="hero-orb orb-2"></div>
+  <div class="hero-orb orb-3"></div>
+
+  <p class="hero-eyebrow" id="hero-eyebrow">2nd Full Album · Coming Soon</p>
+
+  <h1 class="hero-title" id="hero-title">
+    <span class="block overflow-hidden"><span id="word-eclipse" class="block">ECLIPSE</span></span>
+    <span class="block overflow-hidden"><span id="word-rise" class="block text-stroke-violet">일식</span></span>
+  </h1>
+
+  <p class="hero-sub" id="hero-sub">그룹 엑스 — GROUP X OFFICIAL</p>
+
+  <div class="hero-date-badge" id="hero-badge">
+    <span></span>
+    August 29, 2025 · 6PM KST
+    <span></span>
+  </div>
+
+  <div class="hero-scroll-hint" id="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>scroll</span>
+  </div>
+</section>
+
+<style>
+  .hero-bg-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(124,92,252,0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(124,92,252,0.07) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .hero-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+  }
+  .orb-1 {
+    width: 600px; height: 600px;
+    background: var(--color-violet-dim);
+    top: -200px; left: -150px;
+    opacity: 0.5;
+  }
+  .orb-2 {
+    width: 400px; height: 400px;
+    background: #1a0533;
+    bottom: -100px; right: -100px;
+    opacity: 0.7;
+  }
+  .orb-3 {
+    width: 250px; height: 250px;
+    background: var(--color-rose);
+    top: 40%; left: 60%;
+    opacity: 0.15;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--color-rose);
+    margin-bottom: 1.2rem;
+    font-family: var(--font-body);
+    font-weight: 500;
+  }
+
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(6rem, 16vw, 14rem);
+    line-height: 0.88;
+    text-align: center;
+    letter-spacing: -0.01em;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-sub {
+    margin-top: 2rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--color-ice);
+    opacity: 0.6;
+    font-family: var(--font-kr);
+    font-weight: 300;
+  }
+
+  .hero-date-badge {
+    margin-top: 2.5rem;
+    display: inline-flex; align-items: center; gap: 0.75rem;
+    border: 1px solid rgba(124,92,252,0.5);
+    padding: 0.6rem 1.4rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-ice);
+  }
+  .hero-date-badge span {
+    display: inline-block;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--color-rose);
+  }
+
+  .hero-scroll-hint {
+    position: absolute; bottom: 2.5rem;
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--color-muted);
+  }
+  .scroll-line {
+    width: 1px; height: 60px;
+    background: linear-gradient(to bottom, var(--color-violet), transparent);
+  }
+</style>

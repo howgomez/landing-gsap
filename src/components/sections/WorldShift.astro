@@ -1,0 +1,30 @@
+---
+// WorldShift.astro
+const phases = [
+  { id: "phase-1", text: `"Before the shadow,<br>there was only light."`, attr: "ECLIPSE · Intro" },
+  { id: "phase-2", text: `"The moon does not apologize<br>for what it covers."`, attr: "Totality · Track 01" },
+  { id: "phase-3", text: `"In the corona<br>we find our edges."`, attr: "Corona · Track 03" },
+  { id: "phase-4", text: `"After the dark —<br>first light."`, attr: "First Light · Track 05" }
+];
+---
+<section id="world-shift" class="relative h-[500vh]">
+  <div class="world-sticky sticky top-0 h-screen flex items-center justify-center overflow-hidden">
+    <div class="world-bg absolute inset-0 bg-[var(--color-ink)]" id="world-bg" style="transition: none;"></div>
+
+    <!-- Breathing circles -->
+    <div class="world-circle absolute rounded-full left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 border border-[rgba(124,92,252,0.2)] pointer-events-none" id="wc1" style="width:160px;height:160px;"></div>
+    <div class="world-circle absolute rounded-full left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 border border-[rgba(124,92,252,0.2)] pointer-events-none" id="wc2" style="width:340px;height:340px;"></div>
+    <div class="world-circle absolute rounded-full left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 border border-[rgba(124,92,252,0.2)] pointer-events-none" id="wc3" style="width:560px;height:560px;"></div>
+    <div class="world-circle absolute rounded-full left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 border border-[rgba(124,92,252,0.2)] pointer-events-none" id="wc4" style="width:820px;height:820px;"></div>
+
+    <p class="world-phase-label absolute top-12 left-1/2 -translate-x-1/2 text-[0.62rem] tracking-[0.4em] uppercase text-[var(--color-muted)] z-10 whitespace-nowrap" id="world-phase-label">Phase I · 시작</p>
+    <div class="world-big-text font-display text-[clamp(5rem,14vw,13rem)] leading-[0.88] mix-blend-overlay text-[rgba(242,240,235,0.12)] pointer-events-none select-none absolute bottom-12 left-12 z-1" id="world-big-text">ECLIPSE</div>
+
+    {phases.map(p => (
+      <div class="phase-quote absolute inset-0 flex flex-col items-center justify-center p-16 opacity-0 pointer-events-none" id={p.id}>
+        <p class="phase-quote-text font-display text-[clamp(2.5rem,5.5vw,5rem)] leading-[1.05] text-center max-w-[800px] text-[var(--color-paper)]" set:html={p.text}></p>
+        <p class="phase-quote-attr mt-6 text-[0.7rem] tracking-[0.25em] uppercase text-[var(--color-rose)] font-medium">{p.attr}</p>
+      </div>
+    ))}
+  </div>
+</section>

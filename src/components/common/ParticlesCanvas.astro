@@ -1,0 +1,67 @@
+---
+// ParticlesCanvas.astro
+---
+<canvas id="particles-canvas"></canvas>
+
+<style>
+  #particles-canvas {
+    position: fixed; inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.4;
+  }
+</style>
+
+<script>
+  function initParticles() {
+    const canvas = document.getElementById('particles-canvas') as HTMLCanvasElement;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    let W = 0, H = 0, pts: any[] = [];
+    
+    function resizeCanvas() {
+      W = canvas.width = window.innerWidth;
+      H = canvas.height = window.innerHeight;
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+    
+    for (let i = 0; i < 60; i++) {
+      pts.push({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        r: Math.random() * 1.5 + 0.3,
+        dx: (Math.random() - 0.5) * 0.3,
+        dy: (Math.random() - 0.5) * 0.3,
+        o: Math.random() * 0.5 + 0.1
+      });
+    }
+    
+    let animationFrameId: number;
+    function drawParticles() {
+      ctx!.clearRect(0, 0, W, H);
+      pts.forEach(p => {
+        p.x += p.dx; p.y += p.dy;
+        if (p.x < 0) p.x = W;
+        if (p.x > W) p.x = 0;
+        if (p.y < 0) p.y = H;
+        if (p.y > H) p.y = 0;
+        ctx!.beginPath();
+        ctx!.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx!.fillStyle = `rgba(124,92,252,${p.o})`;
+        ctx!.fill();
+      });
+      animationFrameId = requestAnimationFrame(drawParticles);
+    }
+    drawParticles();
+
+    document.addEventListener("astro:before-swap", () => {
+      window.removeEventListener('resize', resizeCanvas);
+      cancelAnimationFrame(animationFrameId);
+    }, { once: true });
+  }
+
+  initParticles();
+  document.addEventListener("astro:page-load", initParticles);
+</script>

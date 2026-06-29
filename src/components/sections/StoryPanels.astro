@@ -1,0 +1,85 @@
+---
+// StoryPanels.astro
+const panels = [
+  {
+    num: "01",
+    tag: "Origin · 기원",
+    title: "BORN<br>IN THE<br>DARK",
+    body: "Five voices from across Korea united by a single vision — to create music that moves beyond genre, beyond borders, beyond expectation.",
+    bgClass: "panel-1-bg",
+    deco: [
+      { style: "width:1px;top:0;bottom:0;left:5rem;" },
+      { style: "height:1px;left:0;right:0;top:30%;" }
+    ],
+    contentStyle: ""
+  },
+  {
+    num: "02",
+    tag: "Sound · 사운드",
+    title: "THE<br>NEW<br>WAVE",
+    body: "Recorded across three continents, ECLIPSE is a collision of Seoul's underground with London's production and LA's pulse. Nothing before has sounded like this.",
+    bgClass: "panel-2-bg",
+    deco: [
+      { style: "width:1px;top:0;bottom:0;right:5rem;" },
+      { style: "height:1px;left:0;right:0;bottom:30%;" }
+    ],
+    contentStyle: "padding-left: 10rem;"
+  },
+  {
+    num: "03",
+    tag: "Visual · 비주얼",
+    title: "LIGHT<br>MEETS<br>SHADOW",
+    body: "The ECLIPSE visual universe explores the liminal space between presence and absence. Shot in full black film and overexposed digital — a duality, a tension, an art.",
+    bgClass: "panel-3-bg",
+    deco: [
+      { style: "width:1px;top:0;bottom:0;left:50%;" },
+      { style: "height:1px;left:0;right:0;top:50%;" }
+    ],
+    contentStyle: ""
+  },
+  {
+    num: "04",
+    tag: "Comeback · 컴백",
+    title: "AUGUST<br>29<br>2025",
+    body: "The wait ends. A new era begins. Be part of the moment when GROUP X steps into their eclipse.",
+    bgClass: "panel-4-bg",
+    deco: [],
+    contentStyle: ""
+  }
+];
+---
+<section id="story" class="relative h-[400vh]">
+  <div class="story-sticky sticky top-0 h-screen overflow-hidden flex items-stretch">
+    <div class="story-track flex w-[400vw] will-change-transform" id="story-track">
+      {panels.map((p, i) => (
+        <div class="story-panel w-screen h-screen shrink-0 relative flex items-end px-8 py-16 md:px-20 md:py-24 overflow-hidden">
+          <div class={`story-panel-bg absolute inset-0 z-0 ${p.bgClass}`}></div>
+          {p.deco.map(d => (
+            <div class="panel-deco absolute bg-[rgba(124,92,252,0.2)]" style={d.style}></div>
+          ))}
+          <span class="story-panel-num absolute top-12 right-16 font-display text-9xl md:text-[12rem] leading-none text-[rgba(255,255,255,0.04)] z-1 select-none">{p.num}</span>
+          <div class="story-panel-content relative z-2 max-w-[560px]" style={p.contentStyle}>
+            <p class="story-panel-tag text-[0.62rem] tracking-[0.35em] uppercase text-[var(--color-rose)] mb-4 font-medium">{p.tag}</p>
+            <h3 class="story-panel-title font-display text-[clamp(2.5rem,8vw,6.5rem)] leading-[0.9] mb-5" set:html={p.title}></h3>
+            <p class="story-panel-body text-[0.88rem] leading-[1.9] text-[rgba(200,216,248,0.55)] font-light max-w-[400px]">{p.body}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <!-- Progress pips -->
+    <div class="story-progress-wrap absolute bottom-10 left-1/2 -translate-x-1/2 flex gap-2 z-10" id="story-pips">
+      <div class="story-pip active w-12 h-[2px] bg-[var(--color-violet)] transition-all duration-300" data-pip="0"></div>
+      <div class="story-pip w-6 h-[2px] bg-[rgba(200,216,248,0.2)] transition-all duration-300" data-pip="1"></div>
+      <div class="story-pip w-6 h-[2px] bg-[rgba(200,216,248,0.2)] transition-all duration-300" data-pip="2"></div>
+      <div class="story-pip w-6 h-[2px] bg-[rgba(200,216,248,0.2)] transition-all duration-300" data-pip="3"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .panel-1-bg { background: radial-gradient(ellipse at 20% 80%, rgba(61,46,126,0.8), rgba(10,10,15,1) 70%); }
+  .panel-2-bg { background: radial-gradient(ellipse at 80% 20%, rgba(255,77,126,0.4), rgba(61,46,126,0.6), rgba(10,10,15,1) 70%); }
+  .panel-3-bg { background: radial-gradient(ellipse at 50% 50%, rgba(124,92,252,0.35), rgba(10,10,15,1) 70%); }
+  .panel-4-bg { background: radial-gradient(ellipse at 90% 90%, rgba(200,216,248,0.15), rgba(124,92,252,0.2), rgba(10,10,15,1) 70%); }
+</style>

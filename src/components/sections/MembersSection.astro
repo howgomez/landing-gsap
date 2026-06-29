@@ -1,0 +1,48 @@
+---
+import MemberCard from './MemberCard.astro';
+
+const members = [
+  {
+    num: "01", name: "KAI", kr: "카이", role: "Leader · Vocalist",
+    shapes: [
+      { style: "width:120px;height:120px;top:20px;left:20px;background:rgba(124,92,252,0.3)" },
+      { style: "width:60px;height:60px;bottom:40px;right:30px;background:rgba(255,77,126,0.2)" }
+    ]
+  },
+  {
+    num: "02", name: "SEON", kr: "선", role: "Main Dancer",
+    shapes: [
+      { style: "width:80px;height:80px;top:40px;right:20px;background:rgba(200,216,248,0.15)" },
+      { style: "width:140px;height:140px;bottom:-20px;left:-20px;background:rgba(124,92,252,0.2)" }
+    ]
+  },
+  {
+    num: "03", name: "RAEL", kr: "라엘", role: "Rapper · Producer",
+    shapes: [
+      { style: "width:100px;height:100px;top:30px;left:50%;transform:translateX(-50%);background:rgba(255,77,126,0.25)" }
+    ]
+  },
+  {
+    num: "04", name: "HYUN", kr: "현", role: "Main Vocalist",
+    shapes: [
+      { style: "width:90px;height:90px;bottom:20px;right:10px;background:rgba(124,92,252,0.35)" },
+      { style: "width:50px;height:50px;top:15px;left:15px;background:rgba(200,216,248,0.1)" }
+    ]
+  },
+  {
+    num: "05", name: "JUNO", kr: "주노", role: "Maknae · Dancer",
+    shapes: [
+      { style: "width:130px;height:130px;top:-20px;right:-20px;background:rgba(61,46,126,0.5)" },
+      { style: "width:60px;height:60px;bottom:30px;left:40px;background:rgba(255,77,126,0.15)" }
+    ]
+  }
+];
+---
+<section id="members" class="px-6 py-24 md:px-12 md:py-40 relative">
+  <p class="section-label" data-reveal>Members</p>
+  <h2 class="section-title" data-reveal>THE<br>FIVE</h2>
+  
+  <div class="members-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-[1px] bg-[rgba(124,92,252,0.15)] border border-[rgba(124,92,252,0.15)]" id="members-grid">
+    {members.map(m => <MemberCard {...m} />)}
+  </div>
+</section>

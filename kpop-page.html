@@ -1,0 +1,1879 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>GROUP X — ECLIPSE COMEBACK 2025</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;700&family=Noto+Sans+KR:wght@300;400;700&display=swap" rel="stylesheet" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js"></script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0a0a0f;
+    --paper: #f2f0eb;
+    --violet: #7c5cfc;
+    --violet-dim: #3d2e7e;
+    --rose: #ff4d7e;
+    --ice: #c8d8f8;
+    --muted: rgba(200,216,248,0.35);
+    --ff-display: 'Bebas Neue', sans-serif;
+    --ff-body: 'Inter', sans-serif;
+    --ff-kr: 'Noto Sans KR', sans-serif;
+  }
+
+  html { scroll-behavior: auto; }
+
+  body {
+    background: var(--ink);
+    color: var(--paper);
+    font-family: var(--ff-body);
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* CURSOR */
+  #cursor {
+    position: fixed; top: 0; left: 0; z-index: 9999;
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: var(--violet);
+    pointer-events: none;
+    mix-blend-mode: screen;
+    transform: translate(-50%, -50%);
+  }
+  #cursor-ring {
+    position: fixed; top: 0; left: 0; z-index: 9998;
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    border: 1px solid var(--rose);
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    opacity: 0.6;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.5rem 3rem;
+    mix-blend-mode: difference;
+  }
+  .nav-logo {
+    font-family: var(--ff-display);
+    font-size: 1.4rem;
+    letter-spacing: 0.2em;
+    color: var(--paper);
+  }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--paper);
+    text-decoration: none;
+    opacity: 0.7;
+    transition: opacity 0.3s;
+  }
+  .nav-links a:hover { opacity: 1; }
+
+  /* HERO */
+  #hero {
+    position: relative;
+    height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+
+  .hero-bg-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(124,92,252,0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(124,92,252,0.07) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .hero-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+  }
+  .orb-1 {
+    width: 600px; height: 600px;
+    background: var(--violet-dim);
+    top: -200px; left: -150px;
+    opacity: 0.5;
+  }
+  .orb-2 {
+    width: 400px; height: 400px;
+    background: #1a0533;
+    bottom: -100px; right: -100px;
+    opacity: 0.7;
+  }
+  .orb-3 {
+    width: 250px; height: 250px;
+    background: var(--rose);
+    top: 40%; left: 60%;
+    opacity: 0.15;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--rose);
+    margin-bottom: 1.2rem;
+    font-family: var(--ff-body);
+    font-weight: 500;
+  }
+
+  .hero-title {
+    font-family: var(--ff-display);
+    font-size: clamp(6rem, 16vw, 14rem);
+    line-height: 0.88;
+    text-align: center;
+    letter-spacing: -0.01em;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-title .line { display: block; overflow: hidden; }
+  .hero-title .line span { display: block; }
+
+  .hero-title .accent-word {
+    -webkit-text-stroke: 1px var(--violet);
+    color: transparent;
+  }
+
+  .hero-sub {
+    margin-top: 2rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--ice);
+    opacity: 0.6;
+    font-family: var(--ff-kr);
+    font-weight: 300;
+  }
+
+  .hero-date-badge {
+    margin-top: 2.5rem;
+    display: inline-flex; align-items: center; gap: 0.75rem;
+    border: 1px solid rgba(124,92,252,0.5);
+    padding: 0.6rem 1.4rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ice);
+  }
+  .hero-date-badge span {
+    display: inline-block;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--rose);
+  }
+
+  .hero-scroll-hint {
+    position: absolute; bottom: 2.5rem;
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--muted);
+  }
+  .scroll-line {
+    width: 1px; height: 60px;
+    background: linear-gradient(to bottom, var(--violet), transparent);
+  }
+
+  /* TICKER */
+  .ticker-wrap {
+    overflow: hidden;
+    border-top: 1px solid rgba(124,92,252,0.25);
+    border-bottom: 1px solid rgba(124,92,252,0.25);
+    padding: 0.9rem 0;
+    background: rgba(124,92,252,0.05);
+  }
+  .ticker-track {
+    display: flex; gap: 3rem;
+    white-space: nowrap;
+    will-change: transform;
+  }
+  .ticker-item {
+    display: flex; align-items: center; gap: 1rem;
+    font-family: var(--ff-display);
+    font-size: 1.1rem;
+    letter-spacing: 0.15em;
+    color: var(--ice);
+    opacity: 0.5;
+  }
+  .ticker-dot { color: var(--rose); font-size: 0.5rem; }
+
+  /* MEMBERS */
+  #members {
+    padding: 10rem 3rem 6rem;
+    position: relative;
+  }
+  .section-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--violet);
+    margin-bottom: 1rem;
+    font-weight: 500;
+  }
+  .section-title {
+    font-family: var(--ff-display);
+    font-size: clamp(3rem, 7vw, 6rem);
+    line-height: 1;
+    margin-bottom: 5rem;
+  }
+
+  .members-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1px;
+    background: rgba(124,92,252,0.15);
+    border: 1px solid rgba(124,92,252,0.15);
+  }
+  .member-card {
+    background: var(--ink);
+    padding: 2.5rem 1.5rem;
+    position: relative;
+    overflow: hidden;
+    cursor: none;
+    transition: background 0.4s;
+  }
+  .member-card::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, var(--violet-dim), transparent);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .member-card:hover::before { opacity: 0.4; }
+
+  .member-avatar {
+    width: 100%;
+    aspect-ratio: 3/4;
+    background: var(--violet-dim);
+    margin-bottom: 1.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .member-avatar-inner {
+    position: absolute; inset: 0;
+    background: linear-gradient(160deg,
+      rgba(124,92,252,0.3) 0%,
+      rgba(255,77,126,0.1) 50%,
+      rgba(10,10,15,0.8) 100%
+    );
+  }
+  .avatar-shape {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(124,92,252,0.2);
+  }
+
+  .member-num {
+    position: absolute; top: 1rem; right: 1rem;
+    font-family: var(--ff-display);
+    font-size: 2rem;
+    color: rgba(124,92,252,0.3);
+    line-height: 1;
+  }
+  .member-name {
+    font-family: var(--ff-display);
+    font-size: 1.4rem;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.2rem;
+  }
+  .member-kr {
+    font-family: var(--ff-kr);
+    font-size: 0.75rem;
+    color: var(--rose);
+    font-weight: 300;
+    letter-spacing: 0.1em;
+  }
+  .member-role {
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 0.5rem;
+  }
+
+  /* ALBUM */
+  #album {
+    padding: 8rem 3rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+    position: relative;
+  }
+
+  .album-visual {
+    position: relative;
+    aspect-ratio: 1;
+  }
+  .album-cover {
+    width: 100%;
+    aspect-ratio: 1;
+    background: var(--violet-dim);
+    position: relative;
+    overflow: hidden;
+  }
+  .album-cover-design {
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at 30% 40%, rgba(124,92,252,0.6), transparent 60%),
+                radial-gradient(circle at 70% 70%, rgba(255,77,126,0.3), transparent 50%);
+  }
+  .album-stripe {
+    position: absolute;
+    height: 1px;
+    background: rgba(200,216,248,0.2);
+    left: 0; right: 0;
+  }
+  .album-circle-big {
+    position: absolute;
+    border: 1px solid rgba(200,216,248,0.15);
+    border-radius: 50%;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .album-title-on-cover {
+    position: absolute; bottom: 2rem; left: 2rem;
+    font-family: var(--ff-display);
+    font-size: 3.5rem;
+    line-height: 0.9;
+    color: rgba(200,216,248,0.9);
+  }
+
+  .album-shadow {
+    position: absolute;
+    width: 80%; height: 20px;
+    bottom: -30px; left: 10%;
+    background: var(--violet);
+    border-radius: 50%;
+    filter: blur(30px);
+    opacity: 0.4;
+  }
+
+  .album-info { position: relative; }
+  .album-info .section-label { margin-bottom: 0.5rem; }
+  .album-name {
+    font-family: var(--ff-display);
+    font-size: clamp(3.5rem, 6vw, 5.5rem);
+    line-height: 0.9;
+    margin-bottom: 0.5rem;
+  }
+  .album-name-kr {
+    font-family: var(--ff-kr);
+    font-size: 1rem;
+    color: var(--rose);
+    font-weight: 300;
+    letter-spacing: 0.1em;
+    margin-bottom: 2rem;
+  }
+  .album-desc {
+    font-size: 0.9rem;
+    line-height: 1.9;
+    color: rgba(200,216,248,0.55);
+    max-width: 400px;
+    margin-bottom: 3rem;
+    font-weight: 300;
+  }
+
+  .tracklist { border-top: 1px solid rgba(124,92,252,0.2); }
+  .track {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 0;
+    border-bottom: 1px solid rgba(124,92,252,0.1);
+    position: relative;
+    overflow: hidden;
+  }
+  .track::after {
+    content: '';
+    position: absolute; left: 0; top: 0; bottom: 0;
+    width: 0;
+    background: rgba(124,92,252,0.08);
+    transition: width 0.4s ease;
+  }
+  .track:hover::after { width: 100%; }
+
+  .track-num {
+    font-family: var(--ff-display);
+    font-size: 0.85rem;
+    color: var(--violet);
+    width: 2rem;
+  }
+  .track-title {
+    flex: 1;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .track-title small {
+    display: block;
+    font-family: var(--ff-kr);
+    font-size: 0.7rem;
+    color: var(--rose);
+    letter-spacing: 0.05em;
+    text-transform: none;
+    font-weight: 300;
+    margin-top: 0.15rem;
+  }
+  .track-duration {
+    font-size: 0.75rem;
+    color: var(--muted);
+    font-weight: 300;
+  }
+  .track-title-badge {
+    font-size: 0.55rem;
+    letter-spacing: 0.1em;
+    background: var(--rose);
+    color: var(--ink);
+    padding: 0.15rem 0.4rem;
+    margin-left: 0.5rem;
+    font-weight: 700;
+    vertical-align: middle;
+    text-transform: uppercase;
+  }
+
+  /* COUNTDOWN */
+  #countdown {
+    padding: 8rem 3rem;
+    text-align: center;
+    position: relative;
+    border-top: 1px solid rgba(124,92,252,0.15);
+  }
+  .countdown-bg-text {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: var(--ff-display);
+    font-size: clamp(8rem, 18vw, 20rem);
+    color: rgba(124,92,252,0.04);
+    white-space: nowrap;
+    pointer-events: none;
+    line-height: 1;
+  }
+  .countdown-grid {
+    display: flex; justify-content: center; gap: 3rem;
+    margin-top: 3rem; position: relative;
+  }
+  .countdown-unit {
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+  }
+  .countdown-num {
+    font-family: var(--ff-display);
+    font-size: clamp(4rem, 9vw, 8rem);
+    line-height: 1;
+    color: var(--paper);
+    position: relative;
+  }
+  .countdown-num::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--violet), transparent);
+  }
+  .countdown-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 300;
+  }
+  .countdown-sep {
+    font-family: var(--ff-display);
+    font-size: clamp(4rem, 9vw, 8rem);
+    color: var(--violet);
+    opacity: 0.4;
+    line-height: 1;
+    align-self: flex-start;
+    margin-top: 0.1rem;
+  }
+
+  .cta-btn {
+    display: inline-block;
+    margin-top: 4rem;
+    padding: 1rem 3rem;
+    background: var(--violet);
+    color: var(--paper);
+    font-size: 0.75rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    text-decoration: none;
+    font-family: var(--ff-body);
+    font-weight: 500;
+    position: relative;
+    overflow: hidden;
+    cursor: none;
+    border: none;
+    transition: background 0.3s;
+  }
+  .cta-btn::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: var(--rose);
+    transform: translateX(-101%);
+    transition: transform 0.4s ease;
+  }
+  .cta-btn:hover::before { transform: translateX(0); }
+  .cta-btn span { position: relative; z-index: 1; }
+
+  /* GALLERY */
+  #gallery {
+    padding: 6rem 3rem;
+    border-top: 1px solid rgba(124,92,252,0.15);
+  }
+  .gallery-marquee {
+    display: flex; gap: 1.5rem;
+    overflow: hidden;
+    margin-top: 3rem;
+  }
+  .gallery-card {
+    flex-shrink: 0;
+    width: 280px;
+    aspect-ratio: 3/4;
+    background: var(--violet-dim);
+    position: relative;
+    overflow: hidden;
+  }
+  .gallery-card-inner {
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, transparent 40%, rgba(10,10,15,0.8) 100%);
+  }
+  .gallery-card-design {
+    position: absolute; inset: 0;
+  }
+  .gallery-card-label {
+    position: absolute; bottom: 1.5rem; left: 1.5rem;
+    font-family: var(--ff-display);
+    font-size: 1.1rem;
+    letter-spacing: 0.1em;
+    color: var(--paper);
+  }
+  .gallery-card-label small {
+    display: block;
+    font-family: var(--ff-kr);
+    font-size: 0.7rem;
+    color: var(--rose);
+    font-weight: 300;
+    text-transform: none;
+    font-family: var(--ff-body);
+    letter-spacing: 0.05em;
+  }
+
+  /* FOOTER */
+  footer {
+    padding: 4rem 3rem 2rem;
+    border-top: 1px solid rgba(124,92,252,0.15);
+    display: flex; justify-content: space-between; align-items: flex-end;
+  }
+  .footer-logo {
+    font-family: var(--ff-display);
+    font-size: 3rem;
+    letter-spacing: 0.05em;
+    line-height: 1;
+  }
+  .footer-logo span { color: var(--violet); }
+  .footer-copy {
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  /* PARTICLES */
+  #particles-canvas {
+    position: fixed; inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.4;
+  }
+
+  /* NOISE overlay */
+  body::after {
+    content: '';
+    position: fixed; inset: 0;
+    pointer-events: none;
+    z-index: 200;
+    opacity: 0.025;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 200px;
+  }
+
+  /* =============================================
+     CINEMATIC SECTIONS
+  ============================================= */
+
+  /* --- LENS WIPE (after hero) --- */
+  #lens-wipe {
+    position: relative;
+    height: 300vh;
+    background: var(--ink);
+  }
+  .lens-sticky {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .lens-frame {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+  /* Two cinematic black bars top/bottom */
+  .lens-bar {
+    position: absolute;
+    left: 0; right: 0;
+    background: #000;
+    height: 18vh;
+    z-index: 4;
+  }
+  .lens-bar-top { top: 0; }
+  .lens-bar-bottom { bottom: 0; }
+
+  /* The "iris" circular reveal */
+  .lens-iris {
+    position: absolute;
+    border-radius: 50%;
+    background: var(--ink);
+    z-index: 3;
+    width: 0; height: 0;
+    left: 50%; top: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .lens-content {
+    position: relative; z-index: 2;
+    text-align: center;
+  }
+  .lens-kicker {
+    font-size: 0.65rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--rose);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+  }
+  .lens-headline {
+    font-family: var(--ff-display);
+    font-size: clamp(4rem, 12vw, 11rem);
+    line-height: 0.88;
+    color: var(--paper);
+    overflow: hidden;
+  }
+  .lens-char {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(60px) rotate(4deg);
+  }
+  .lens-subtitle {
+    font-family: var(--ff-kr);
+    font-size: 1rem;
+    color: var(--ice);
+    opacity: 0;
+    margin-top: 1.5rem;
+    font-weight: 300;
+    letter-spacing: 0.2em;
+  }
+  /* Horizontal scan line */
+  .lens-scanline {
+    position: absolute;
+    left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--violet), var(--rose), transparent);
+    z-index: 5;
+    opacity: 0;
+    top: 50%;
+  }
+
+  /* --- STORY PANELS (horizontal scrub) --- */
+  #story {
+    position: relative;
+    height: 400vh;
+  }
+  .story-sticky {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    align-items: stretch;
+  }
+  .story-track {
+    display: flex;
+    width: 400vw;
+    will-change: transform;
+  }
+  .story-panel {
+    width: 100vw;
+    height: 100vh;
+    flex-shrink: 0;
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    padding: 6rem 5rem;
+    overflow: hidden;
+  }
+  .story-panel-bg {
+    position: absolute; inset: 0;
+    z-index: 0;
+  }
+  .story-panel-num {
+    position: absolute;
+    top: 3rem; right: 4rem;
+    font-family: var(--ff-display);
+    font-size: 12rem;
+    line-height: 1;
+    color: rgba(255,255,255,0.04);
+    z-index: 1;
+    user-select: none;
+  }
+  .story-panel-content {
+    position: relative;
+    z-index: 2;
+    max-width: 560px;
+  }
+  .story-panel-tag {
+    font-size: 0.62rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--rose);
+    margin-bottom: 1rem;
+    font-weight: 500;
+  }
+  .story-panel-title {
+    font-family: var(--ff-display);
+    font-size: clamp(3rem, 7vw, 6.5rem);
+    line-height: 0.9;
+    margin-bottom: 1.2rem;
+  }
+  .story-panel-body {
+    font-size: 0.88rem;
+    line-height: 1.9;
+    color: rgba(200,216,248,0.55);
+    font-weight: 300;
+    max-width: 400px;
+  }
+  /* Panel-specific gradients */
+  .panel-1-bg { background: radial-gradient(ellipse at 20% 80%, rgba(61,46,126,0.8), rgba(10,10,15,1) 70%); }
+  .panel-2-bg { background: radial-gradient(ellipse at 80% 20%, rgba(255,77,126,0.4), rgba(61,46,126,0.6), rgba(10,10,15,1) 70%); }
+  .panel-3-bg { background: radial-gradient(ellipse at 50% 50%, rgba(124,92,252,0.35), rgba(10,10,15,1) 70%); }
+  .panel-4-bg { background: radial-gradient(ellipse at 90% 90%, rgba(200,216,248,0.15), rgba(124,92,252,0.2), rgba(10,10,15,1) 70%); }
+
+  /* Panel decoration lines */
+  .panel-deco {
+    position: absolute;
+    background: rgba(124,92,252,0.2);
+  }
+
+  /* Progress bar for story */
+  .story-progress-wrap {
+    position: absolute;
+    bottom: 2.5rem; left: 50%;
+    transform: translateX(-50%);
+    display: flex; gap: 0.5rem;
+    z-index: 10;
+  }
+  .story-pip {
+    width: 24px; height: 2px;
+    background: rgba(200,216,248,0.2);
+    transition: background 0.3s, width 0.3s;
+  }
+  .story-pip.active {
+    background: var(--violet);
+    width: 48px;
+  }
+
+  /* --- WORLD SHIFT (bg color transition section) --- */
+  #world-shift {
+    position: relative;
+    height: 500vh;
+  }
+  .world-sticky {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .world-bg {
+    position: absolute; inset: 0;
+    background: var(--ink);
+    transition: none;
+  }
+  .world-circle {
+    position: absolute;
+    border-radius: 50%;
+    left: 50%; top: 50%;
+    transform: translate(-50%, -50%);
+    border: 1px solid rgba(124,92,252,0.2);
+    pointer-events: none;
+  }
+  .world-content {
+    position: relative; z-index: 2;
+    text-align: center;
+    pointer-events: none;
+  }
+  .world-phase-label {
+    position: absolute;
+    top: 3rem; left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.62rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--muted);
+    z-index: 10;
+    white-space: nowrap;
+  }
+  .world-big-text {
+    font-family: var(--ff-display);
+    font-size: clamp(5rem, 14vw, 13rem);
+    line-height: 0.88;
+    mix-blend-mode: overlay;
+    color: rgba(242,240,235,0.12);
+    pointer-events: none;
+    user-select: none;
+    position: absolute;
+    bottom: 3rem; left: 3rem;
+    z-index: 1;
+  }
+  /* Phase quotes */
+  .phase-quote {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    padding: 4rem;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .phase-quote-text {
+    font-family: var(--ff-display);
+    font-size: clamp(2.5rem, 5.5vw, 5rem);
+    line-height: 1.05;
+    text-align: center;
+    max-width: 800px;
+    color: var(--paper);
+  }
+  .phase-quote-attr {
+    margin-top: 1.5rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--rose);
+    font-weight: 500;
+  }
+
+  /* --- CLOSE-UP GRID (after story) --- */
+  #closeup {
+    padding: 8rem 0;
+    overflow: hidden;
+    position: relative;
+  }
+  .closeup-header {
+    padding: 0 3rem;
+    margin-bottom: 4rem;
+  }
+  .closeup-row {
+    display: flex;
+    gap: 1.5rem;
+    padding: 0 3rem;
+    margin-bottom: 1.5rem;
+    will-change: transform;
+  }
+  .closeup-row-reverse { flex-direction: row-reverse; }
+  .closeup-item {
+    flex-shrink: 0;
+    position: relative;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .closeup-item-inner {
+    position: absolute; inset: 0;
+  }
+  .closeup-item-label {
+    position: absolute;
+    bottom: 1rem; left: 1rem;
+    font-family: var(--ff-display);
+    font-size: 0.9rem;
+    letter-spacing: 0.1em;
+    color: rgba(242,240,235,0.7);
+    z-index: 2;
+  }
+
+  @media (max-width: 900px) {
+    nav { padding: 1.2rem 1.5rem; }
+    .nav-links { display: none; }
+    #members { padding: 6rem 1.5rem 3rem; }
+    .members-grid { grid-template-columns: repeat(3, 1fr); }
+    #album { grid-template-columns: 1fr; padding: 5rem 1.5rem; }
+    #countdown { padding: 5rem 1.5rem; }
+    .countdown-grid { gap: 1.5rem; }
+    footer { flex-direction: column; gap: 2rem; align-items: flex-start; }
+    .story-panel { padding: 4rem 2rem; }
+    .story-panel-title { font-size: clamp(2.5rem,8vw,4rem); }
+    .closeup-row { padding: 0 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="particles-canvas"></canvas>
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<nav>
+  <div class="nav-logo">GROUP X</div>
+  <ul class="nav-links">
+    <li><a href="#members">Members</a></li>
+    <li><a href="#album">Album</a></li>
+    <li><a href="#countdown">Pre-order</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-grid"></div>
+  <div class="hero-orb orb-1"></div>
+  <div class="hero-orb orb-2"></div>
+  <div class="hero-orb orb-3"></div>
+
+  <p class="hero-eyebrow" id="hero-eyebrow">2nd Full Album · Coming Soon</p>
+
+  <h1 class="hero-title" id="hero-title">
+    <span class="line"><span id="word-eclipse">ECLIPSE</span></span>
+    <span class="line"><span id="word-rise" class="accent-word">일식</span></span>
+  </h1>
+
+  <p class="hero-sub" id="hero-sub">그룹 엑스 — GROUP X OFFICIAL</p>
+
+  <div class="hero-date-badge" id="hero-badge">
+    <span></span>
+    August 29, 2025 · 6PM KST
+    <span></span>
+  </div>
+
+  <div class="hero-scroll-hint" id="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>scroll</span>
+  </div>
+</section>
+
+<!-- ========================================
+     CINEMATIC 1: LENS WIPE — character reveal
+======================================== -->
+<section id="lens-wipe">
+  <div class="lens-sticky">
+    <div class="lens-scanline" id="lens-scanline"></div>
+    <div class="lens-bar lens-bar-top" id="lens-bar-top"></div>
+    <div class="lens-bar lens-bar-bottom" id="lens-bar-bottom"></div>
+    <div class="lens-iris" id="lens-iris"></div>
+    <div class="lens-frame">
+      <div class="lens-content">
+        <p class="lens-kicker" id="lens-kicker">Group X · 그룹 엑스</p>
+        <div class="lens-headline" id="lens-headline">
+          <span class="lens-char">E</span><span class="lens-char">C</span><span class="lens-char">L</span><span class="lens-char">I</span><span class="lens-char">P</span><span class="lens-char">S</span><span class="lens-char">E</span>
+        </div>
+        <p class="lens-subtitle" id="lens-subtitle">어둠 속에서 빛을 찾아서 — Finding light in the dark</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================
+     CINEMATIC 2: STORY PANELS — horizontal scrub
+======================================== -->
+<section id="story">
+  <div class="story-sticky">
+    <div class="story-track" id="story-track">
+
+      <!-- Panel 1 -->
+      <div class="story-panel">
+        <div class="story-panel-bg panel-1-bg"></div>
+        <div class="panel-deco" style="width:1px;top:0;bottom:0;left:5rem;"></div>
+        <div class="panel-deco" style="height:1px;left:0;right:0;top:30%;"></div>
+        <span class="story-panel-num">01</span>
+        <div class="story-panel-content">
+          <p class="story-panel-tag">Origin · 기원</p>
+          <h3 class="story-panel-title">BORN<br>IN THE<br>DARK</h3>
+          <p class="story-panel-body">Five voices from across Korea united by a single vision — to create music that moves beyond genre, beyond borders, beyond expectation.</p>
+        </div>
+      </div>
+
+      <!-- Panel 2 -->
+      <div class="story-panel">
+        <div class="story-panel-bg panel-2-bg"></div>
+        <div class="panel-deco" style="width:1px;top:0;bottom:0;right:5rem;"></div>
+        <div class="panel-deco" style="height:1px;left:0;right:0;bottom:30%;"></div>
+        <span class="story-panel-num">02</span>
+        <div class="story-panel-content" style="padding-left: 10rem;">
+          <p class="story-panel-tag">Sound · 사운드</p>
+          <h3 class="story-panel-title">THE<br>NEW<br>WAVE</h3>
+          <p class="story-panel-body">Recorded across three continents, ECLIPSE is a collision of Seoul's underground with London's production and LA's pulse. Nothing before has sounded like this.</p>
+        </div>
+      </div>
+
+      <!-- Panel 3 -->
+      <div class="story-panel">
+        <div class="story-panel-bg panel-3-bg"></div>
+        <div class="panel-deco" style="width:1px;top:0;bottom:0;left:50%;"></div>
+        <div class="panel-deco" style="height:1px;left:0;right:0;top:50%;"></div>
+        <span class="story-panel-num">03</span>
+        <div class="story-panel-content">
+          <p class="story-panel-tag">Visual · 비주얼</p>
+          <h3 class="story-panel-title">LIGHT<br>MEETS<br>SHADOW</h3>
+          <p class="story-panel-body">The ECLIPSE visual universe explores the liminal space between presence and absence. Shot in full black film and overexposed digital — a duality, a tension, an art.</p>
+        </div>
+      </div>
+
+      <!-- Panel 4 -->
+      <div class="story-panel">
+        <div class="story-panel-bg panel-4-bg"></div>
+        <span class="story-panel-num">04</span>
+        <div class="story-panel-content">
+          <p class="story-panel-tag">Comeback · 컴백</p>
+          <h3 class="story-panel-title">AUGUST<br>29<br>2025</h3>
+          <p class="story-panel-body">The wait ends. A new era begins. Be part of the moment when GROUP X steps into their eclipse.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Story progress pips -->
+    <div class="story-progress-wrap" id="story-pips">
+      <div class="story-pip active" data-pip="0"></div>
+      <div class="story-pip" data-pip="1"></div>
+      <div class="story-pip" data-pip="2"></div>
+      <div class="story-pip" data-pip="3"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================
+     CINEMATIC 3: CLOSE-UP ROWS — parallax drift
+======================================== -->
+<section id="closeup">
+  <div class="closeup-header">
+    <p class="section-label" data-reveal>Atmosphere</p>
+    <h2 class="section-title" data-reveal>THE<br>WORLD<br>OF ECLIPSE</h2>
+  </div>
+
+  <div class="closeup-row" id="row-a">
+    <div class="closeup-item" style="width:320px;height:200px;">
+      <div class="closeup-item-inner" style="background:radial-gradient(ellipse at 30% 40%,rgba(124,92,252,0.7),rgba(10,10,15,1))"></div>
+      <span class="closeup-item-label">Shadow</span>
+    </div>
+    <div class="closeup-item" style="width:220px;height:200px;">
+      <div class="closeup-item-inner" style="background:radial-gradient(ellipse at 70% 60%,rgba(255,77,126,0.5),rgba(10,10,15,1))"></div>
+      <span class="closeup-item-label">Corona</span>
+    </div>
+    <div class="closeup-item" style="width:380px;height:200px;">
+      <div class="closeup-item-inner" style="background:linear-gradient(120deg,rgba(61,46,126,0.8),rgba(124,92,252,0.3),rgba(10,10,15,1))"></div>
+      <span class="closeup-item-label">Totality</span>
+    </div>
+    <div class="closeup-item" style="width:200px;height:200px;">
+      <div class="closeup-item-inner" style="background:radial-gradient(circle,rgba(200,216,248,0.2),rgba(10,10,15,1))"></div>
+      <span class="closeup-item-label">First Light</span>
+    </div>
+    <div class="closeup-item" style="width:260px;height:200px;">
+      <div class="closeup-item-inner" style="background:radial-gradient(ellipse at 80% 20%,rgba(124,92,252,0.4),rgba(255,77,126,0.2),rgba(10,10,15,1))"></div>
+      <span class="closeup-item-label">Umbra</span>
+    </div>
+  </div>
+
+  <div class="closeup-row closeup-row-reverse" id="row-b">
+    <div class="closeup-item" style="width:280px;height:180px;">
+      <div class="closeup-item-inner" style="background:radial-gradient(ellipse at 60% 40%,rgba(255,77,126,0.6),rgba(10,10,15,1))"></div>
+      <span class="closeup-item-label">Flare</span>
+    </div>
+    <div class="closeup-item" style="width:360px;height:180px;">
+      <div class="closeup-item-inner" style="background:linear-gradient(200deg,rgba(61,46,126,0.9),rgba(10,10,15,1))"></div>
+      <span class="closeup-item-label">Phase</span>
+    </div>
+    <div class="closeup-item" style="width:200px;height:180px;">
+      <div class="closeup-item-inner" style="background:radial-gradient(circle at 50% 50%,rgba(124,92,252,0.5),rgba(10,10,15,1))"></div>
+      <span class="closeup-item-label">Void</span>
+    </div>
+    <div class="closeup-item" style="width:300px;height:180px;">
+      <div class="closeup-item-inner" style="background:radial-gradient(ellipse at 20% 80%,rgba(200,216,248,0.25),rgba(124,92,252,0.3),rgba(10,10,15,1))"></div>
+      <span class="closeup-item-label">Penumbra</span>
+    </div>
+    <div class="closeup-item" style="width:240px;height:180px;">
+      <div class="closeup-item-inner" style="background:linear-gradient(45deg,rgba(255,77,126,0.3),rgba(61,46,126,0.7),rgba(10,10,15,1))"></div>
+      <span class="closeup-item-label">Dusk</span>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================
+     CINEMATIC 4: WORLD SHIFT — bg color phases
+======================================== -->
+<section id="world-shift">
+  <div class="world-sticky">
+    <div class="world-bg" id="world-bg"></div>
+
+    <!-- Breathing circles -->
+    <div class="world-circle" id="wc1" style="width:160px;height:160px;"></div>
+    <div class="world-circle" id="wc2" style="width:340px;height:340px;"></div>
+    <div class="world-circle" id="wc3" style="width:560px;height:560px;"></div>
+    <div class="world-circle" id="wc4" style="width:820px;height:820px;"></div>
+
+    <p class="world-phase-label" id="world-phase-label">Phase I · 시작</p>
+    <div class="world-big-text" id="world-big-text">ECLIPSE</div>
+
+    <!-- Phase 1 -->
+    <div class="phase-quote" id="phase-1">
+      <p class="phase-quote-text">"Before the shadow,<br>there was only light."</p>
+      <p class="phase-quote-attr">ECLIPSE · Intro</p>
+    </div>
+    <!-- Phase 2 -->
+    <div class="phase-quote" id="phase-2">
+      <p class="phase-quote-text">"The moon does not apologize<br>for what it covers."</p>
+      <p class="phase-quote-attr">Totality · Track 01</p>
+    </div>
+    <!-- Phase 3 -->
+    <div class="phase-quote" id="phase-3">
+      <p class="phase-quote-text">"In the corona<br>we find our edges."</p>
+      <p class="phase-quote-attr">Corona · Track 03</p>
+    </div>
+    <!-- Phase 4 -->
+    <div class="phase-quote" id="phase-4">
+      <p class="phase-quote-text">"After the dark —<br>first light."</p>
+      <p class="phase-quote-attr">First Light · Track 05</p>
+    </div>
+  </div>
+</section>
+
+
+  <div class="ticker-track" id="ticker">
+    <span class="ticker-item">ECLIPSE <em class="ticker-dot">✦</em></span>
+    <span class="ticker-item">GROUP X <em class="ticker-dot">✦</em></span>
+    <span class="ticker-item">일식 <em class="ticker-dot">✦</em></span>
+    <span class="ticker-item">2ND FULL ALBUM <em class="ticker-dot">✦</em></span>
+    <span class="ticker-item">AUG 29 <em class="ticker-dot">✦</em></span>
+    <span class="ticker-item">COMEBACK <em class="ticker-dot">✦</em></span>
+    <span class="ticker-item">그룹 엑스 <em class="ticker-dot">✦</em></span>
+    <span class="ticker-item">ECLIPSE <em class="ticker-dot">✦</em></span>
+    <span class="ticker-item">GROUP X <em class="ticker-dot">✦</em></span>
+    <span class="ticker-item">일식 <em class="ticker-dot">✦</em></span>
+    <span class="ticker-item">2ND FULL ALBUM <em class="ticker-dot">✦</em></span>
+    <span class="ticker-item">AUG 29 <em class="ticker-dot">✦</em></span>
+    <span class="ticker-item">COMEBACK <em class="ticker-dot">✦</em></span>
+    <span class="ticker-item">그룹 엑스 <em class="ticker-dot">✦</em></span>
+  </div>
+</div>
+
+<!-- MEMBERS -->
+<section id="members">
+  <p class="section-label" data-reveal>Members</p>
+  <h2 class="section-title" data-reveal>THE<br>FIVE</h2>
+  <div class="members-grid" id="members-grid">
+    <div class="member-card" data-member>
+      <div class="member-avatar">
+        <div class="member-avatar-inner"></div>
+        <div class="avatar-shape" style="width:120px;height:120px;top:20px;left:20px;background:rgba(124,92,252,0.3)"></div>
+        <div class="avatar-shape" style="width:60px;height:60px;bottom:40px;right:30px;background:rgba(255,77,126,0.2)"></div>
+        <span class="member-num">01</span>
+      </div>
+      <div class="member-name">KAI</div>
+      <div class="member-kr">카이</div>
+      <div class="member-role">Leader · Vocalist</div>
+    </div>
+    <div class="member-card" data-member>
+      <div class="member-avatar">
+        <div class="member-avatar-inner"></div>
+        <div class="avatar-shape" style="width:80px;height:80px;top:40px;right:20px;background:rgba(200,216,248,0.15)"></div>
+        <div class="avatar-shape" style="width:140px;height:140px;bottom:-20px;left:-20px;background:rgba(124,92,252,0.2)"></div>
+        <span class="member-num">02</span>
+      </div>
+      <div class="member-name">SEON</div>
+      <div class="member-kr">선</div>
+      <div class="member-role">Main Dancer</div>
+    </div>
+    <div class="member-card" data-member>
+      <div class="member-avatar">
+        <div class="member-avatar-inner"></div>
+        <div class="avatar-shape" style="width:100px;height:100px;top:30px;left:50%;transform:translateX(-50%);background:rgba(255,77,126,0.25)"></div>
+        <span class="member-num">03</span>
+      </div>
+      <div class="member-name">RAEL</div>
+      <div class="member-kr">라엘</div>
+      <div class="member-role">Rapper · Producer</div>
+    </div>
+    <div class="member-card" data-member>
+      <div class="member-avatar">
+        <div class="member-avatar-inner"></div>
+        <div class="avatar-shape" style="width:90px;height:90px;bottom:20px;right:10px;background:rgba(124,92,252,0.35)"></div>
+        <div class="avatar-shape" style="width:50px;height:50px;top:15px;left:15px;background:rgba(200,216,248,0.1)"></div>
+        <span class="member-num">04</span>
+      </div>
+      <div class="member-name">HYUN</div>
+      <div class="member-kr">현</div>
+      <div class="member-role">Main Vocalist</div>
+    </div>
+    <div class="member-card" data-member>
+      <div class="member-avatar">
+        <div class="member-avatar-inner"></div>
+        <div class="avatar-shape" style="width:130px;height:130px;top:-20px;right:-20px;background:rgba(61,46,126,0.5)"></div>
+        <div class="avatar-shape" style="width:60px;height:60px;bottom:30px;left:40px;background:rgba(255,77,126,0.15)"></div>
+        <span class="member-num">05</span>
+      </div>
+      <div class="member-name">JUNO</div>
+      <div class="member-kr">주노</div>
+      <div class="member-role">Maknae · Dancer</div>
+    </div>
+  </div>
+</section>
+
+<!-- ALBUM -->
+<section id="album">
+  <div class="album-visual" data-reveal-left>
+    <div class="album-cover">
+      <div class="album-cover-design"></div>
+      <div class="album-stripe" style="top:25%"></div>
+      <div class="album-stripe" style="top:50%"></div>
+      <div class="album-stripe" style="top:75%"></div>
+      <div class="album-circle-big" style="width:70%;height:70%"></div>
+      <div class="album-circle-big" style="width:40%;height:40%"></div>
+      <div class="album-circle-big" style="width:15%;height:15%"></div>
+      <div class="album-title-on-cover">ECLIPSE<br>일식</div>
+    </div>
+    <div class="album-shadow"></div>
+  </div>
+
+  <div class="album-info" data-reveal-right>
+    <p class="section-label">2nd Full Album</p>
+    <h2 class="album-name">ECLIPSE</h2>
+    <p class="album-name-kr">일식 — The Darkening</p>
+    <p class="album-desc">
+      A 10-track journey through light, loss, and the space between. Recorded across Seoul, London, and Los Angeles, ECLIPSE marks a new era for GROUP X — rawer, heavier, and more intentional than anything before.
+    </p>
+    <div class="tracklist">
+      <div class="track">
+        <span class="track-num">01</span>
+        <div class="track-title">
+          Totality<span class="track-title-badge">title</span>
+          <small>토탈리티</small>
+        </div>
+        <span class="track-duration">3:42</span>
+      </div>
+      <div class="track">
+        <span class="track-num">02</span>
+        <div class="track-title">Shadow Phase<small>그림자 단계</small></div>
+        <span class="track-duration">3:18</span>
+      </div>
+      <div class="track">
+        <span class="track-num">03</span>
+        <div class="track-title">Corona<small>코로나</small></div>
+        <span class="track-duration">4:01</span>
+      </div>
+      <div class="track">
+        <span class="track-num">04</span>
+        <div class="track-title">Umbra<small>본영</small></div>
+        <span class="track-duration">3:55</span>
+      </div>
+      <div class="track">
+        <span class="track-num">05</span>
+        <div class="track-title">First Light<small>첫 빛</small></div>
+        <span class="track-duration">3:29</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COUNTDOWN -->
+<section id="countdown">
+  <div class="countdown-bg-text">ECLIPSE</div>
+  <p class="section-label" data-reveal>Countdown</p>
+  <h2 class="section-title" data-reveal style="font-size:clamp(2rem,5vw,4rem);margin-bottom:0">August 29, 2025 · 6:00 PM KST</h2>
+
+  <div class="countdown-grid">
+    <div class="countdown-unit">
+      <div class="countdown-num" id="cd-days">00</div>
+      <div class="countdown-label">Days</div>
+    </div>
+    <div class="countdown-sep">:</div>
+    <div class="countdown-unit">
+      <div class="countdown-num" id="cd-hours">00</div>
+      <div class="countdown-label">Hours</div>
+    </div>
+    <div class="countdown-sep">:</div>
+    <div class="countdown-unit">
+      <div class="countdown-num" id="cd-mins">00</div>
+      <div class="countdown-label">Min</div>
+    </div>
+    <div class="countdown-sep">:</div>
+    <div class="countdown-unit">
+      <div class="countdown-num" id="cd-secs">00</div>
+      <div class="countdown-label">Sec</div>
+    </div>
+  </div>
+
+  <a href="#" class="cta-btn"><span>Pre-order Now · 사전 주문</span></a>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <p class="section-label" data-reveal>Visual Teasers</p>
+  <h2 class="section-title" data-reveal>CONCEPT<br>GALLERY</h2>
+  <div class="gallery-marquee" id="gallery-marquee">
+    <div class="gallery-card">
+      <div class="gallery-card-design" style="background:radial-gradient(ellipse at 30% 30%,rgba(124,92,252,0.6),rgba(10,10,15,0.9))"></div>
+      <div class="gallery-card-inner"></div>
+      <div class="gallery-card-label">Concept A<small>Dark Version</small></div>
+    </div>
+    <div class="gallery-card">
+      <div class="gallery-card-design" style="background:radial-gradient(ellipse at 70% 20%,rgba(255,77,126,0.5),rgba(61,46,126,0.6),rgba(10,10,15,0.9))"></div>
+      <div class="gallery-card-inner"></div>
+      <div class="gallery-card-label">Concept B<small>Shadow Version</small></div>
+    </div>
+    <div class="gallery-card">
+      <div class="gallery-card-design" style="background:radial-gradient(ellipse at 50% 80%,rgba(200,216,248,0.3),rgba(10,10,15,0.95))"></div>
+      <div class="gallery-card-inner"></div>
+      <div class="gallery-card-label">Concept C<small>Light Version</small></div>
+    </div>
+    <div class="gallery-card">
+      <div class="gallery-card-design" style="background:linear-gradient(135deg,rgba(61,46,126,0.8),rgba(255,77,126,0.3),rgba(10,10,15,0.9))"></div>
+      <div class="gallery-card-inner"></div>
+      <div class="gallery-card-label">KAI<small>Individual Teaser</small></div>
+    </div>
+    <div class="gallery-card">
+      <div class="gallery-card-design" style="background:radial-gradient(circle at 50% 50%,rgba(124,92,252,0.4),rgba(10,10,15,0.95))"></div>
+      <div class="gallery-card-inner"></div>
+      <div class="gallery-card-label">SEON<small>Individual Teaser</small></div>
+    </div>
+    <div class="gallery-card">
+      <div class="gallery-card-design" style="background:linear-gradient(200deg,rgba(255,77,126,0.4),rgba(61,46,126,0.5),rgba(10,10,15,0.9))"></div>
+      <div class="gallery-card-inner"></div>
+      <div class="gallery-card-label">RAEL<small>Individual Teaser</small></div>
+    </div>
+    <div class="gallery-card">
+      <div class="gallery-card-design" style="background:radial-gradient(ellipse at 30% 30%,rgba(124,92,252,0.6),rgba(10,10,15,0.9))"></div>
+      <div class="gallery-card-inner"></div>
+      <div class="gallery-card-label">Concept A<small>Dark Version</small></div>
+    </div>
+    <div class="gallery-card">
+      <div class="gallery-card-design" style="background:radial-gradient(ellipse at 70% 20%,rgba(255,77,126,0.5),rgba(61,46,126,0.6),rgba(10,10,15,0.9))"></div>
+      <div class="gallery-card-inner"></div>
+      <div class="gallery-card-label">Concept B<small>Shadow Version</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-logo">GROUP<span> X</span></div>
+    <p style="font-size:0.65rem;color:var(--muted);letter-spacing:0.1em;margin-top:0.5rem">ECLIPSE · 2ND FULL ALBUM</p>
+  </div>
+  <div class="footer-copy">
+    <p>© 2025 Group X Entertainment</p>
+    <p style="margin-top:0.3rem">All rights reserved · 무단 복제 금지</p>
+  </div>
+</footer>
+
+<script>
+gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
+
+// ---- CURSOR ----
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursor-ring');
+let mx = 0, my = 0;
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  gsap.to(cursor, { x: mx, y: my, duration: 0.08, ease: 'none' });
+  gsap.to(ring, { x: mx, y: my, duration: 0.25, ease: 'power2.out' });
+});
+document.querySelectorAll('a, button, .member-card, .track, .gallery-card').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    gsap.to(cursor, { scale: 3, duration: 0.3 });
+    gsap.to(ring, { scale: 0.4, opacity: 0, duration: 0.3 });
+  });
+  el.addEventListener('mouseleave', () => {
+    gsap.to(cursor, { scale: 1, duration: 0.3 });
+    gsap.to(ring, { scale: 1, opacity: 0.6, duration: 0.3 });
+  });
+});
+
+// ---- PARTICLES ----
+const canvas = document.getElementById('particles-canvas');
+const ctx = canvas.getContext('2d');
+let W, H, pts = [];
+function resizeCanvas() {
+  W = canvas.width = window.innerWidth;
+  H = canvas.height = window.innerHeight;
+}
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+for (let i = 0; i < 60; i++) {
+  pts.push({
+    x: Math.random() * window.innerWidth,
+    y: Math.random() * window.innerHeight,
+    r: Math.random() * 1.5 + 0.3,
+    dx: (Math.random() - 0.5) * 0.3,
+    dy: (Math.random() - 0.5) * 0.3,
+    o: Math.random() * 0.5 + 0.1
+  });
+}
+function drawParticles() {
+  ctx.clearRect(0, 0, W, H);
+  pts.forEach(p => {
+    p.x += p.dx; p.y += p.dy;
+    if (p.x < 0) p.x = W;
+    if (p.x > W) p.x = 0;
+    if (p.y < 0) p.y = H;
+    if (p.y > H) p.y = 0;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(124,92,252,${p.o})`;
+    ctx.fill();
+  });
+  requestAnimationFrame(drawParticles);
+}
+drawParticles();
+
+// ---- HERO ENTRANCE ----
+const heroTL = gsap.timeline({ defaults: { ease: 'power3.out' } });
+heroTL
+  .from('#hero-eyebrow', { y: 20, opacity: 0, duration: 0.8 })
+  .from('#word-eclipse', { y: '110%', duration: 1, ease: 'expo.out' }, '-=0.4')
+  .from('#word-rise', { y: '110%', duration: 1, ease: 'expo.out' }, '-=0.7')
+  .from('#hero-sub', { opacity: 0, y: 10, duration: 0.6 }, '-=0.3')
+  .from('#hero-badge', { opacity: 0, y: 15, duration: 0.6 }, '-=0.3')
+  .from('#hero-scroll', { opacity: 0, duration: 0.8 }, '-=0.1');
+
+// ---- ORB PARALLAX ----
+gsap.to('.orb-1', {
+  y: -120, x: 40,
+  scrollTrigger: { scrub: 1.5 }
+});
+gsap.to('.orb-2', {
+  y: -80,
+  scrollTrigger: { scrub: 2 }
+});
+gsap.to('.orb-3', {
+  y: -200, x: -60,
+  scrollTrigger: { scrub: 1 }
+});
+
+// ---- TICKER ----
+const track = document.getElementById('ticker');
+const trackWidth = track.scrollWidth / 2;
+gsap.to(track, {
+  x: -trackWidth,
+  duration: 28,
+  ease: 'none',
+  repeat: -1
+});
+
+// ---- SECTION REVEALS ----
+document.querySelectorAll('[data-reveal]').forEach(el => {
+  gsap.from(el, {
+    y: 40, opacity: 0, duration: 1, ease: 'power3.out',
+    scrollTrigger: { trigger: el, start: 'top 85%' }
+  });
+});
+
+// ---- MEMBERS STAGGER ----
+gsap.from('[data-member]', {
+  y: 60, opacity: 0, duration: 0.8, stagger: 0.12, ease: 'power3.out',
+  scrollTrigger: { trigger: '#members-grid', start: 'top 80%' }
+});
+
+// ---- ALBUM SIDES ----
+gsap.from('[data-reveal-left]', {
+  x: -60, opacity: 0, duration: 1.1, ease: 'power3.out',
+  scrollTrigger: { trigger: '#album', start: 'top 75%' }
+});
+gsap.from('[data-reveal-right]', {
+  x: 60, opacity: 0, duration: 1.1, ease: 'power3.out',
+  scrollTrigger: { trigger: '#album', start: 'top 75%' }
+});
+
+// Album cover rotate on scroll
+gsap.to('.album-cover', {
+  rotateY: 12,
+  scrollTrigger: { trigger: '#album', scrub: 1.5, start: 'top bottom', end: 'bottom top' }
+});
+
+// Tracklist lines stagger
+gsap.from('.track', {
+  x: -30, opacity: 0, duration: 0.6, stagger: 0.1, ease: 'power2.out',
+  scrollTrigger: { trigger: '.tracklist', start: 'top 80%' }
+});
+
+// ---- GALLERY MARQUEE ----
+const marquee = document.getElementById('gallery-marquee');
+const mWidth = marquee.scrollWidth / 2;
+gsap.to(marquee, {
+  x: -mWidth,
+  duration: 32,
+  ease: 'none',
+  repeat: -1
+});
+ScrollTrigger.create({
+  trigger: '#gallery',
+  start: 'top bottom',
+  end: 'bottom top',
+  onUpdate: self => {
+    const dir = self.direction === 1 ? 1 : -1;
+  }
+});
+
+// ---- COUNTDOWN ----
+function updateCountdown() {
+  const target = new Date('2025-08-29T09:00:00Z');
+  const now = new Date();
+  const diff = target - now;
+  if (diff <= 0) {
+    ['days','hours','mins','secs'].forEach(id => {
+      document.getElementById('cd-' + id).textContent = '00';
+    });
+    return;
+  }
+  const days  = Math.floor(diff / 86400000);
+  const hours = Math.floor((diff % 86400000) / 3600000);
+  const mins  = Math.floor((diff % 3600000) / 60000);
+  const secs  = Math.floor((diff % 60000) / 1000);
+  const pad   = n => String(n).padStart(2,'0');
+  document.getElementById('cd-days').textContent  = pad(days);
+  document.getElementById('cd-hours').textContent = pad(hours);
+  document.getElementById('cd-mins').textContent  = pad(mins);
+  document.getElementById('cd-secs').textContent  = pad(secs);
+}
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+// Seconds pulse
+setInterval(() => {
+  gsap.from('#cd-secs', { scale: 1.15, duration: 0.25, ease: 'power2.out' });
+}, 1000);
+
+// ---- COUNTDOWN NUMBER ENTRANCE ----
+gsap.from('.countdown-num, .countdown-sep', {
+  y: 40, opacity: 0, stagger: 0.08, duration: 0.9, ease: 'power3.out',
+  scrollTrigger: { trigger: '#countdown', start: 'top 75%' }
+});
+gsap.from('.countdown-label', {
+  opacity: 0, stagger: 0.08, duration: 0.6, delay: 0.4,
+  scrollTrigger: { trigger: '#countdown', start: 'top 75%' }
+});
+gsap.from('.cta-btn', {
+  opacity: 0, y: 20, duration: 0.8, ease: 'power3.out',
+  scrollTrigger: { trigger: '.cta-btn', start: 'top 90%' }
+});
+
+// ---- BG TEXT PARALLAX (countdown) ----
+gsap.to('.countdown-bg-text', {
+  y: -80,
+  scrollTrigger: { trigger: '#countdown', scrub: 1.5, start: 'top bottom', end: 'bottom top' }
+});
+
+// ---- FOOTER REVEAL ----
+gsap.from('footer > *', {
+  y: 30, opacity: 0, stagger: 0.15, duration: 0.9, ease: 'power3.out',
+  scrollTrigger: { trigger: 'footer', start: 'top 90%' }
+});
+
+// ---- NAV HIDE ON SCROLL ----
+let lastY = 0;
+ScrollTrigger.create({
+  onUpdate: self => {
+    const y = self.scroller === document ? window.scrollY : 0;
+    if (y > lastY + 5) gsap.to('nav', { y: -80, duration: 0.4, ease: 'power2.in' });
+    else if (y < lastY - 5) gsap.to('nav', { y: 0, duration: 0.4, ease: 'power2.out' });
+    lastY = y;
+  }
+});
+
+// ---- MEMBER CARD HOVER TILT ----
+document.querySelectorAll('.member-card').forEach(card => {
+  card.addEventListener('mousemove', e => {
+    const r = card.getBoundingClientRect();
+    const cx = r.left + r.width / 2;
+    const cy = r.top + r.height / 2;
+    const rx = ((e.clientY - cy) / r.height) * 8;
+    const ry = ((e.clientX - cx) / r.width) * -8;
+    gsap.to(card, { rotateX: rx, rotateY: ry, duration: 0.4, ease: 'power2.out', transformPerspective: 600 });
+  });
+  card.addEventListener('mouseleave', () => {
+    gsap.to(card, { rotateX: 0, rotateY: 0, duration: 0.6, ease: 'elastic.out(1,0.5)' });
+  });
+});
+
+// ---- AMBIENT ORB FOLLOW CURSOR ----
+document.addEventListener('mousemove', e => {
+  gsap.to('.orb-3', {
+    x: (e.clientX / window.innerWidth - 0.5) * 80,
+    y: (e.clientY / window.innerHeight - 0.5) * 60,
+    duration: 2, ease: 'power2.out'
+  });
+});
+
+/* ============================================================
+   CINEMATIC 1 — LENS WIPE
+   Cinematic bars close → iris opens → chars fly in → scanline
+============================================================ */
+(function() {
+  const lensChars = document.querySelectorAll('.lens-char');
+  const tl = gsap.timeline({
+    scrollTrigger: {
+      trigger: '#lens-wipe',
+      start: 'top top',
+      end: 'bottom bottom',
+      scrub: 0.6,
+      pin: false,
+    }
+  });
+
+  // Phase 1 — bars close from top/bottom (letterbox effect)
+  tl.fromTo('#lens-bar-top',
+    { height: 0 }, { height: '18vh', duration: 0.12, ease: 'none' }, 0)
+  .fromTo('#lens-bar-bottom',
+    { height: 0 }, { height: '18vh', duration: 0.12, ease: 'none' }, 0)
+
+  // Phase 2 — scan line sweeps across
+  .fromTo('#lens-scanline',
+    { opacity: 0, x: '-100vw' },
+    { opacity: 1, x: '100vw', duration: 0.1, ease: 'none' }, 0.1)
+  .to('#lens-scanline', { opacity: 0, duration: 0.02 }, 0.2)
+
+  // Phase 3 — iris opens (dark circle shrinks revealing content)
+  .fromTo('#lens-iris',
+    { width: '200vmax', height: '200vmax' },
+    { width: 0, height: 0, duration: 0.25, ease: 'power2.inOut' }, 0.2)
+
+  // Phase 4 — kicker fades in
+  .to('#lens-kicker', { opacity: 1, duration: 0.1 }, 0.36)
+
+  // Phase 5 — each character flies up with stagger
+  .to(lensChars, {
+    opacity: 1,
+    y: 0,
+    rotate: 0,
+    duration: 0.18,
+    stagger: 0.025,
+    ease: 'expo.out'
+  }, 0.4)
+
+  // Phase 6 — subtitle
+  .to('#lens-subtitle', { opacity: 1, y: 0, duration: 0.15 }, 0.62)
+
+  // Phase 7 — hold, then bars reopen for next section
+  .to('#lens-bar-top',    { height: '50vh', duration: 0.2, ease: 'power2.in' }, 0.82)
+  .to('#lens-bar-bottom', { height: '50vh', duration: 0.2, ease: 'power2.in' }, 0.82);
+})();
+
+/* ============================================================
+   CINEMATIC 2 — STORY HORIZONTAL SCRUB
+   Panels slide left as user scrolls, pips update
+============================================================ */
+(function() {
+  const track = document.getElementById('story-track');
+  const pips  = document.querySelectorAll('.story-pip');
+  const panels = document.querySelectorAll('.story-panel');
+  const numPanels = panels.length;
+
+  gsap.to(track, {
+    x: () => -(track.scrollWidth - window.innerWidth),
+    ease: 'none',
+    scrollTrigger: {
+      trigger: '#story',
+      start: 'top top',
+      end: 'bottom bottom',
+      scrub: 0.8,
+      onUpdate: self => {
+        const idx = Math.round(self.progress * (numPanels - 1));
+        pips.forEach((p, i) => p.classList.toggle('active', i === idx));
+      }
+    }
+  });
+
+  // Each panel's content fades in as it arrives
+  panels.forEach((panel, i) => {
+    const content = panel.querySelector('.story-panel-content');
+    const num     = panel.querySelector('.story-panel-num');
+    if (!content) return;
+
+    ScrollTrigger.create({
+      trigger: '#story',
+      start: `${i * 25}% top`,
+      end: `${i * 25 + 20}% top`,
+      scrub: 0.6,
+      onEnter: () => {
+        gsap.to(content, { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out' });
+        gsap.to(num, { opacity: 1, duration: 0.4 });
+      },
+      onLeaveBack: () => {
+        if (i > 0) {
+          gsap.to(content, { opacity: 0, y: 20, duration: 0.3 });
+          gsap.to(num, { opacity: 0.04, duration: 0.3 });
+        }
+      }
+    });
+    // Start invisible (except first)
+    if (i > 0) {
+      gsap.set(content, { opacity: 0, y: 20 });
+      gsap.set(num, { opacity: 0 });
+    }
+  });
+})();
+
+/* ============================================================
+   CINEMATIC 3 — CLOSE-UP ROWS DRIFT
+   Two rows float in opposite directions on scroll
+============================================================ */
+(function() {
+  gsap.to('#row-a', {
+    x: -120,
+    ease: 'none',
+    scrollTrigger: {
+      trigger: '#closeup',
+      start: 'top bottom',
+      end: 'bottom top',
+      scrub: 1.2
+    }
+  });
+  gsap.to('#row-b', {
+    x: 120,
+    ease: 'none',
+    scrollTrigger: {
+      trigger: '#closeup',
+      start: 'top bottom',
+      end: 'bottom top',
+      scrub: 1.2
+    }
+  });
+
+  // Individual item scale-in on enter
+  document.querySelectorAll('.closeup-item').forEach((item, i) => {
+    gsap.from(item, {
+      scale: 0.85,
+      opacity: 0,
+      duration: 0.7,
+      ease: 'power2.out',
+      delay: i * 0.04,
+      scrollTrigger: {
+        trigger: '#closeup',
+        start: 'top 80%',
+      }
+    });
+  });
+})();
+
+/* ============================================================
+   CINEMATIC 4 — WORLD SHIFT
+   Background hue transitions through 4 phases with quotes
+   Circles breathe / scale with scrub
+============================================================ */
+(function() {
+  const phases = [
+    { bg: 'rgba(10,10,15,1)',      label: 'Phase I · 시작',       quote: '#phase-1' },
+    { bg: 'rgba(22,10,50,1)',      label: 'Phase II · 일식',      quote: '#phase-2' },
+    { bg: 'rgba(45,10,30,1)',      label: 'Phase III · 코로나',   quote: '#phase-3' },
+    { bg: 'rgba(10,20,45,1)',      label: 'Phase IV · 빛',        quote: '#phase-4' },
+  ];
+
+  const worldBg    = document.getElementById('world-bg');
+  const phaseLabel = document.getElementById('world-phase-label');
+  const totalPhases = phases.length;
+
+  // Circles breathing scrub
+  gsap.to(['#wc1','#wc2','#wc3','#wc4'], {
+    scale: 1.6,
+    opacity: 0.06,
+    stagger: 0.04,
+    ease: 'none',
+    scrollTrigger: {
+      trigger: '#world-shift',
+      start: 'top top',
+      end: 'bottom bottom',
+      scrub: 1.5
+    }
+  });
+
+  // Big bg text drifts up
+  gsap.to('#world-big-text', {
+    y: -200,
+    ease: 'none',
+    scrollTrigger: {
+      trigger: '#world-shift',
+      start: 'top top',
+      end: 'bottom bottom',
+      scrub: 2
+    }
+  });
+
+  // Phase transitions via ScrollTrigger snap points
+  const worldTL = gsap.timeline({
+    scrollTrigger: {
+      trigger: '#world-shift',
+      start: 'top top',
+      end: 'bottom bottom',
+      scrub: 0.5,
+      onUpdate: self => {
+        const rawIdx = self.progress * (totalPhases - 1);
+        const idx    = Math.floor(rawIdx);
+        const nextIdx = Math.min(idx + 1, totalPhases - 1);
+        const frac   = rawIdx - idx;
+
+        // Animate bg color
+        const curr = phases[idx], next = phases[nextIdx];
+        const lerp = (a, b, t) => a + (b - a) * t;
+
+        // Parse rgba strings simply
+        const pc = curr.bg.match(/[\d.]+/g).map(Number);
+        const pn = next.bg.match(/[\d.]+/g).map(Number);
+        const r = Math.round(lerp(pc[0], pn[0], frac));
+        const g = Math.round(lerp(pc[1], pn[1], frac));
+        const b = Math.round(lerp(pc[2], pn[2], frac));
+        worldBg.style.background = `rgb(${r},${g},${b})`;
+
+        // Label update
+        phaseLabel.textContent = phases[idx].label;
+
+        // Quote fade logic
+        phases.forEach((p, i) => {
+          const el = document.querySelector(p.quote);
+          if (!el) return;
+          const show = i === idx;
+          const targetOpacity = show ? (1 - frac * 2.5) : 0;
+          el.style.opacity = Math.max(0, targetOpacity);
+          el.style.pointerEvents = show ? 'auto' : 'none';
+        });
+
+        // Show next quote fading in
+        const nextEl = document.querySelector(phases[nextIdx].quote);
+        if (nextEl && nextIdx !== idx) {
+          nextEl.style.opacity = frac < 0.3 ? 0 : Math.min(1, (frac - 0.3) * 2.5);
+        }
+      }
+    }
+  });
+
+  // Initial state
+  phases.forEach(p => {
+    const el = document.querySelector(p.quote);
+    if (el) el.style.opacity = 0;
+  });
+  const firstEl = document.querySelector(phases[0].quote);
+  if (firstEl) firstEl.style.opacity = 1;
+})();
+
+</script>
+</body>
+</html>

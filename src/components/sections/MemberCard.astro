@@ -1,0 +1,27 @@
+---
+// MemberCard.astro
+interface Props {
+  num: string;
+  name: string;
+  kr: string;
+  role: string;
+  shapes: { style: string }[];
+}
+const { num, name, kr, role, shapes } = Astro.props;
+---
+<div class="member-card bg-[var(--color-ink)] p-10 md:p-6 relative overflow-hidden transition-colors duration-400 group cursor-none" data-member>
+  <div class="absolute inset-0 bg-gradient-to-br from-[var(--color-violet-dim)] to-transparent opacity-0 transition-opacity duration-400 group-hover:opacity-40 z-0"></div>
+  
+  <div class="member-avatar w-full aspect-[3/4] bg-[var(--color-violet-dim)] mb-6 relative overflow-hidden z-1">
+    <div class="member-avatar-inner absolute inset-0" style="background:linear-gradient(160deg, rgba(124,92,252,0.3) 0%, rgba(255,77,126,0.1) 50%, rgba(10,10,15,0.8) 100%)"></div>
+    {shapes.map(s => (
+      <div class="avatar-shape absolute rounded-full" style={s.style}></div>
+    ))}
+    <span class="member-num absolute top-4 right-4 font-display text-3xl text-[rgba(124,92,252,0.3)] leading-none">{num}</span>
+  </div>
+  <div class="relative z-1">
+    <div class="member-name font-display text-[1.4rem] tracking-[0.05em] mb-1">{name}</div>
+    <div class="member-kr font-kr text-[0.75rem] text-[var(--color-rose)] font-light tracking-[0.1em]">{kr}</div>
+    <div class="member-role text-[0.65rem] tracking-[0.15em] uppercase text-[var(--color-muted)] mt-2">{role}</div>
+  </div>
+</div>

@@ -1,0 +1,26 @@
+---
+// LensWipe.astro
+---
+<section id="lens-wipe" class="relative h-[300vh] bg-[var(--color-ink)]">
+  <div class="lens-sticky sticky top-0 h-screen flex items-center justify-center overflow-hidden">
+    <div class="lens-scanline absolute left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-[var(--color-violet)] to-[var(--color-rose)] z-5 opacity-0 top-1/2" id="lens-scanline"></div>
+    <div class="lens-bar lens-bar-top absolute left-0 right-0 bg-black h-[18vh] z-4 top-0" id="lens-bar-top"></div>
+    <div class="lens-bar lens-bar-bottom absolute left-0 right-0 bg-black h-[18vh] z-4 bottom-0" id="lens-bar-bottom"></div>
+    <div class="lens-iris absolute rounded-full bg-[var(--color-ink)] z-3 w-0 h-0 left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2" id="lens-iris"></div>
+    <div class="lens-frame absolute inset-0 flex items-center justify-center">
+      <div class="lens-content relative z-2 text-center">
+        <p class="lens-kicker text-[0.65rem] tracking-[0.4em] uppercase text-[var(--color-rose)] mb-6 opacity-0" id="lens-kicker">Group X · 그룹 엑스</p>
+        <div class="lens-headline font-display text-[clamp(4rem,12vw,11rem)] leading-[0.88] text-[var(--color-paper)] overflow-hidden" id="lens-headline">
+          <span class="lens-char inline-block opacity-0 translate-y-[60px] rotate-[4deg]">E</span>
+          <span class="lens-char inline-block opacity-0 translate-y-[60px] rotate-[4deg]">C</span>
+          <span class="lens-char inline-block opacity-0 translate-y-[60px] rotate-[4deg]">L</span>
+          <span class="lens-char inline-block opacity-0 translate-y-[60px] rotate-[4deg]">I</span>
+          <span class="lens-char inline-block opacity-0 translate-y-[60px] rotate-[4deg]">P</span>
+          <span class="lens-char inline-block opacity-0 translate-y-[60px] rotate-[4deg]">S</span>
+          <span class="lens-char inline-block opacity-0 translate-y-[60px] rotate-[4deg]">E</span>
+        </div>
+        <p class="lens-subtitle font-kr text-base text-[var(--color-ice)] opacity-0 mt-6 font-light tracking-[0.2em]" id="lens-subtitle">어둠 속에서 빛을 찾아서 — Finding light in the dark</p>
+      </div>
+    </div>
+  </div>
+</section>

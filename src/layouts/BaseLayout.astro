@@ -1,0 +1,43 @@
+---
+import '@styles/global.css';
+import CustomCursor from '@components/common/CustomCursor.astro';
+import ParticlesCanvas from '@components/common/ParticlesCanvas.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { 
+  title = "GROUP X — ECLIPSE COMEBACK 2025", 
+  description = "GROUP X Official 2nd Full Album ECLIPSE" 
+} = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;700&family=Noto+Sans+KR:wght@300;400;700&display=swap" rel="stylesheet" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+</head>
+<body>
+  <CustomCursor />
+  <ParticlesCanvas />
+  <slot />
+  
+  <script>
+    import { initAnimations } from '@scripts/animations';
+    
+    // Inicializar animaciones en la primera carga
+    initAnimations();
+    
+    // Si se usa View Transitions, re-inicializar
+    document.addEventListener("astro:page-load", initAnimations);
+  </script>
+</body>
+</html>

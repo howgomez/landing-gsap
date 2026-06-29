@@ -1,0 +1,103 @@
+---
+// CountdownSection.astro
+---
+<section id="countdown" class="px-6 py-20 md:px-12 md:py-32 text-center relative border-t border-t-[rgba(124,92,252,0.15)]">
+  <div class="countdown-bg-text absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 font-display text-[clamp(8rem,18vw,20rem)] text-[rgba(124,92,252,0.04)] whitespace-nowrap pointer-events-none leading-none">ECLIPSE</div>
+  <p class="section-label" data-reveal>Countdown</p>
+  <h2 class="section-title text-[clamp(2rem,5vw,4rem)] mb-0" data-reveal>August 29, 2025 · 6:00 PM KST</h2>
+
+  <div class="countdown-grid flex justify-center gap-6 md:gap-12 mt-12 relative">
+    <div class="countdown-unit flex flex-col items-center gap-2">
+      <div class="countdown-num font-display text-[clamp(4rem,9vw,8rem)] leading-none text-[var(--color-paper)] relative" id="cd-days">00
+        <div class="absolute bottom-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-[var(--color-violet)] to-transparent"></div>
+      </div>
+      <div class="countdown-label text-[0.65rem] tracking-[0.25em] uppercase text-[var(--color-muted)] font-light">Days</div>
+    </div>
+    <div class="countdown-sep font-display text-[clamp(4rem,9vw,8rem)] text-[var(--color-violet)] opacity-40 leading-none self-start mt-1">:</div>
+    
+    <div class="countdown-unit flex flex-col items-center gap-2">
+      <div class="countdown-num font-display text-[clamp(4rem,9vw,8rem)] leading-none text-[var(--color-paper)] relative" id="cd-hours">00
+        <div class="absolute bottom-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-[var(--color-violet)] to-transparent"></div>
+      </div>
+      <div class="countdown-label text-[0.65rem] tracking-[0.25em] uppercase text-[var(--color-muted)] font-light">Hours</div>
+    </div>
+    <div class="countdown-sep font-display text-[clamp(4rem,9vw,8rem)] text-[var(--color-violet)] opacity-40 leading-none self-start mt-1">:</div>
+    
+    <div class="countdown-unit flex flex-col items-center gap-2">
+      <div class="countdown-num font-display text-[clamp(4rem,9vw,8rem)] leading-none text-[var(--color-paper)] relative" id="cd-mins">00
+        <div class="absolute bottom-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-[var(--color-violet)] to-transparent"></div>
+      </div>
+      <div class="countdown-label text-[0.65rem] tracking-[0.25em] uppercase text-[var(--color-muted)] font-light">Min</div>
+    </div>
+    <div class="countdown-sep font-display text-[clamp(4rem,9vw,8rem)] text-[var(--color-violet)] opacity-40 leading-none self-start mt-1">:</div>
+    
+    <div class="countdown-unit flex flex-col items-center gap-2">
+      <div class="countdown-num font-display text-[clamp(4rem,9vw,8rem)] leading-none text-[var(--color-paper)] relative" id="cd-secs">00
+        <div class="absolute bottom-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-[var(--color-violet)] to-transparent"></div>
+      </div>
+      <div class="countdown-label text-[0.65rem] tracking-[0.25em] uppercase text-[var(--color-muted)] font-light">Sec</div>
+    </div>
+  </div>
+
+  <a href="#" class="cta-btn inline-block mt-16 px-12 py-4 bg-[var(--color-violet)] text-[var(--color-paper)] text-[0.75rem] tracking-[0.25em] uppercase no-underline font-body font-medium relative overflow-hidden cursor-none border-none group transition-colors duration-300">
+    <div class="absolute inset-0 bg-[var(--color-rose)] -translate-x-[101%] transition-transform duration-400 ease-out group-hover:translate-x-0"></div>
+    <span class="relative z-1">Pre-order Now · 사전 주문</span>
+  </a>
+</section>
+
+<script>
+  function initCountdown() {
+    function updateCountdown() {
+      const target = new Date('2025-08-29T09:00:00Z');
+      const now = new Date();
+      const diff = target.getTime() - now.getTime();
+      
+      const cdDays = document.getElementById('cd-days');
+      const cdHours = document.getElementById('cd-hours');
+      const cdMins = document.getElementById('cd-mins');
+      const cdSecs = document.getElementById('cd-secs');
+
+      if (!cdDays || !cdHours || !cdMins || !cdSecs) return;
+
+      if (diff <= 0) {
+        cdDays.textContent = '00';
+        cdHours.textContent = '00';
+        cdMins.textContent = '00';
+        cdSecs.textContent = '00';
+        return;
+      }
+      const days  = Math.floor(diff / 86400000);
+      const hours = Math.floor((diff % 86400000) / 3600000);
+      const mins  = Math.floor((diff % 3600000) / 60000);
+      const secs  = Math.floor((diff % 60000) / 1000);
+      const pad   = (n: number) => String(n).padStart(2,'0');
+      
+      cdDays.textContent  = pad(days);
+      cdHours.textContent = pad(hours);
+      cdMins.textContent  = pad(mins);
+      cdSecs.textContent  = pad(secs);
+    }
+    
+    updateCountdown();
+    const interval = setInterval(updateCountdown, 1000);
+
+    // Seconds pulse (requires GSAP but we can just import it or rely on the main animation file)
+    // Actually, pulse animation is done via GSAP in animations.ts, but since it's just a simple scale, doing it here with GSAP:
+    let pulseInterval: number;
+    import('gsap').then(({ default: gsap }) => {
+      pulseInterval = window.setInterval(() => {
+        if(document.getElementById('cd-secs')) {
+          gsap.from('#cd-secs', { scale: 1.15, duration: 0.25, ease: 'power2.out' });
+        }
+      }, 1000);
+    });
+
+    document.addEventListener("astro:before-swap", () => {
+      clearInterval(interval);
+      clearInterval(pulseInterval);
+    }, { once: true });
+  }
+
+  initCountdown();
+  document.addEventListener("astro:page-load", initCountdown);
+</script>

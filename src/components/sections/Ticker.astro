@@ -1,0 +1,17 @@
+---
+// Ticker.astro
+const items = [
+  "ECLIPSE", "GROUP X", "일식", "2ND FULL ALBUM", "AUG 29", "COMEBACK", "그룹 엑스"
+];
+// Duplicate for smooth infinite scroll
+const displayItems = [...items, ...items];
+---
+<div class="ticker-wrap overflow-hidden border-y border-[rgba(124,92,252,0.25)] py-4 bg-[rgba(124,92,252,0.05)]">
+  <div class="ticker-track flex gap-12 whitespace-nowrap will-change-transform" id="ticker">
+    {displayItems.map(item => (
+      <span class="ticker-item flex items-center gap-4 font-display text-[1.1rem] tracking-[0.15em] text-[var(--color-ice)] opacity-50">
+        {item} <em class="ticker-dot text-[var(--color-rose)] text-[0.5rem] not-italic">✦</em>
+      </span>
+    ))}
+  </div>
+</div>

@@ -1,0 +1,24 @@
+---
+// TrackRow.astro
+interface Props {
+  num: string;
+  title: string;
+  kr: string;
+  duration: string;
+  isTitle?: boolean;
+}
+const { num, title, kr, duration, isTitle = false } = Astro.props;
+---
+<div class="track flex items-center justify-between py-4 border-b border-b-[rgba(124,92,252,0.1)] relative overflow-hidden group">
+  <div class="absolute left-0 top-0 bottom-0 w-0 bg-[rgba(124,92,252,0.08)] transition-all duration-400 ease-out group-hover:w-full"></div>
+  
+  <span class="track-num font-display text-[0.85rem] text-[var(--color-violet)] w-8 relative z-1">{num}</span>
+  
+  <div class="track-title flex-1 text-[0.85rem] tracking-[0.08em] uppercase relative z-1">
+    {title}
+    {isTitle && <span class="text-[0.55rem] tracking-[0.1em] bg-[var(--color-rose)] text-[var(--color-ink)] px-2 py-1 ml-2 font-bold align-middle uppercase">title</span>}
+    <small class="block font-kr text-[0.7rem] text-[var(--color-rose)] tracking-[0.05em] normal-case font-light mt-1">{kr}</small>
+  </div>
+  
+  <span class="track-duration text-[0.75rem] text-[var(--color-muted)] font-light relative z-1">{duration}</span>
+</div>
